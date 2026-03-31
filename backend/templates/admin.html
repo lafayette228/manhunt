@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Admin{% endblock %}
+
+{% block content %}
+<div class="content-card" style="max-width: 980px; margin: 0 auto;">
+    <h1>Admin Panel</h1>
+    <p></p>
+
+    <div style="margin-top: 20px; display: grid; gap: 14px;">
+        {% for user in users %}
+            <div class="mini-panel" style="min-height: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    {% if user.avatar %}
+                        <img
+                            src="{{ url_for('static', filename='uploads/' + user.avatar) }}"
+                            style="width: 72px; height: 72px; object-fit: cover; border: 1px solid rgba(255,255,255,0.15);"
+                        >
+                    {% else %}
+                        <div style="width: 72px; height: 72px; background: linear-gradient(135deg, #111, #666, #d0d0d0); border: 1px solid rgba(255,255,255,0.15);"></div>
+                    {% endif %}
+
+                    <div>
+                        <h3 style="margin-bottom: 6px;">
+                            {{ user.username }}
+                            {% if user.role == "admin" %}
+                                <span style="font-size: 13px;">(admin)</span>
+                            {% endif %}
+                        </h3>
+                        <p style="margin-bottom: 4px;"><strong>{{ user.public_tag }}</strong></p>
+                        <p style="margin-bottom: 4px;">{{ user.email }}</p>
+                        <p style="margin-bottom: 0;">
+                            Status:
+                            {% if user.is_blocked %}
+                                Blocked
+                            {% else %}
+                                Active
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    {% if not user.is_blocked %}
+        <a class="secondary-btn" href="/admin/block/{{ user.id }}">Block</a>
+    {% else %}
+        <a class="secondary-btn" href="/admin/unblock/{{ user.id }}">Unblock</a>
+    {% endif %}
+
+    {% if user.role != "admin" %}
+        <a class="secondary-btn" href="/admin/make-admin/{{ user.id }}">Role Admin</a>
+    {% elif user.id != current_user.id %}
+        <a class="secondary-btn" href="/admin/make-user/{{ user.id }}">Role User</a>
+    {% endif %}
+
+    {% if user.id != current_user.id %}
+        <a class="primary-btn" href="/admin/delete/{{ user.id }}">Delete</a>
+    {% endif %}
+</div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

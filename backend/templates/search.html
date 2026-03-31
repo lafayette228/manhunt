@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Search Users{% endblock %}
+
+{% block content %}
+<div class="content-card" style="max-width: 820px; margin: 0 auto;">
+    <h1>Search Users</h1>
+    <p></p>
+
+    <form method="GET" action="/search" style="margin-top: 22px; margin-bottom: 28px;">
+        <div class="form-group" style="max-width: 520px;">
+            <label class="form-label">Login User</label>
+            <input
+                class="form-input"
+                type="text"
+                name="q"
+                placeholder="Example - xaocpoccuu"
+                value="{{ query or '' }}"
+            >
+        </div>
+
+        <button class="form-submit" type="submit" style="max-width: 240px;">
+            Search
+        </button>
+    </form>
+
+    {% if query %}
+        <h2 style="margin-top: 10px;">Search Results</h2>
+
+        {% if users %}
+            <div style="display: grid; gap: 14px; max-width: 780px;">
+                {% for user in users %}
+                    <div class="mini-panel" style="min-height: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            {% if user.avatar %}
+                                <img
+                                    src="{{ url_for('static', filename='uploads/' + user.avatar) }}"
+                                    style="width: 72px; height: 72px; object-fit: cover; border: 1px solid rgba(255,255,255,0.15);"
+                                >
+                            {% else %}
+                                <div style="width: 72px; height: 72px; background: linear-gradient(135deg, #111, #666, #d0d0d0); border: 1px solid rgba(255,255,255,0.15);"></div>
+                            {% endif %}
+
+                            <div>
+    <h3 style="margin-bottom: 6px;">{{ user.username }}</h3>
+    <p style="margin-bottom: 0;"><strong>{{ user.public_tag }}</strong></p>
+</div>
+                        </div>
+
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <a class="secondary-btn" href="/user/{{ user.id }}">Profile</a>
+                            {% if session.get("user_id") != user.id %}
+                                <a class="primary-btn" href="/chat/{{ user.id }}">Send</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No one Found</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="content-card profile-box">
+    <div class="profile-row">
+        <div>
+            <h1>Profile</h1>
+            <p><strong>Login:</strong> {{ user.username }}</p>
+<p><strong>Tag:</strong> {{ user.public_tag }}</p>
+
+{% if session.get("user_id") == user.id %}
+    <p><strong>Email:</strong> {{ user.email }}</p>
+{% endif %}
+
+<p><strong>Role:</strong> {{ user.role }}</p>
+<p>
+    <strong>Status:</strong>
+    {% if user.is_blocked %}
+        Blocked
+    {% else %}
+        Active
+    {% endif %}
+</p>
+
+            {% if session.get("user_id") == user.id %}
+                <p></p>
+            {% else %}
+                <p></p>
+            {% endif %}
+        </div>
+
+        <div>
+            {% if user.avatar %}
+                <img
+                    src="{{ url_for('static', filename='uploads/' + user.avatar) }}"
+                    style="width: 110px; height: 110px; object-fit: cover; border: 1px solid rgba(0,0,0,0.16);"
+                >
+            {% else %}
+                <div class="avatar-box"></div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="profile-actions">
+        {% if session.get("user_id") == user.id %}
+            <a class="primary-btn" href="/edit-profile">Edit Profile</a>
+            <a class="secondary-btn" href="/logout">Logout</a>
+        {% else %}
+            {% if session.get("user_id") %}
+                <a class="primary-btn" href="/chat/{{ user.id }}">Send</a>
+            {% endif %}
+        {% endif %}
+
+        <a class="secondary-btn" href="/">10</a>
+    </div>
+</div>
+{% endblock %}

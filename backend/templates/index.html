@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}10{% endblock %}
+
+{% block content %}
+<div class="hero-card">
+    <h1 class="hero-title">HELLO</h1>
+    <p class="hero-subtitle">
+        ^_^
+    </p>
+
+    <div class="hero-actions">
+        {% if session.get("user_id") %}
+            <a class="primary-btn" href="/profile">Open Profile</a>
+            <a class="secondary-btn" href="/search">Search User</a>
+        {% else %}
+            <a class="primary-btn" href="/login">Login</a>
+            <a class="secondary-btn" href="/register">Create</a>
+        {% endif %}
+    </div>
+
+    <div style="margin-top: 28px; max-width: 620px;">
+        <form method="GET" action="/search">
+            <div class="form-group">
+                <label class="form-label">Search User</label>
+                <input class="form-input" type="text" name="q" placeholder="Введите логин">
+            </div>
+
+            <button class="form-submit" type="submit" style="max-width: 240px;">
+                Search User
+            </button>
+        </form>
+    </div>
+
+    <div class="grid-2">
+        <div class="mini-panel">
+            <h3>User</h3>
+            <p>Find a friend by login</p>
+        </div>
+
+        <div class="mini-panel">
+            <h3>Chats</h3>
+            <p>Chat with friends and share pictures and music</p>
+        </div>
+    </div>
+</div>
+
+<div id="contacts" class="content-card contacts-box">
+    <h2>Contacts</h2>
+    <div class="contacts-list">
+        Телефон: +31 6 57 27 78 31<br>
+        Email: xaocpoccuu@gmail.com<br>
+        Telegram: @xaocpoccuu
+    </div>
+</div>
+{% endblock %}

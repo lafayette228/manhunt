@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1 class="form-title">Edit Profile</h1>
+    <p class="form-subtitle">Edit Login, Email, Image</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label class="form-label">Login</label>
+            <input class="form-input" type="text" name="username" value="{{ user.username }}">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" name="email" value="{{ user.email }}">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Image</label>
+            <input class="form-input" type="file" name="avatar" accept="image/*">
+        </div>
+
+        <button class="form-submit" type="submit">Save</button>
+    </form>
+</div>
+{% endblock %}

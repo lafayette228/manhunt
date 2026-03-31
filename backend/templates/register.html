@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Create{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1 class="form-title">Create</h1>
+    <p class="form-subtitle">Create an account to start chatting</p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label class="form-label">Логин</label>
+            <input class="form-input" type="text" name="username" placeholder="Login" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" name="email" placeholder="Email" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <button class="form-submit" type="submit">Create</button>
+    </form>
+
+    <div class="small-note">
+        Have account? <a href="/login">Log in</a>
+    </div>
+</div>
+{% endblock %}
